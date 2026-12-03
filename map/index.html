@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17372c">
-<title>نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر</title>
+<title>نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر | ۴۹ نقطه</title>
+<meta name="description" content="نقشه عمومی و بدون نیاز به ورود شهرک رهایشی حاجی فضل احمد عمر در مزارشریف؛ مشاهده محدوده، جست‌وجوی ۴۹ نقطه و ساخت کد QR عمومی." />
+<meta property="og:title" content="نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر" />
+<meta property="og:description" content="نقشه تعاملی محدوده و ۴۹ نقطه شماره‌گذاری‌شده شهرک؛ دسترسی آزاد و بدون حساب کاربری." />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +27,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 15px;background:#1d
 .num{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#e6eee8;color:#1d503d;font-size:12px;font-weight:700}
 .qr{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.qr p{font-size:13px;color:#647269;margin:4px 0}
 #qrcode{min-width:210px;min-height:210px;display:grid;place-items:center;border:1px solid #e5eae5;border-radius:12px;padding:8px}
-footer{color:#718078;font-size:12px;line-height:1.9;padding:18px 3px 30px}
+footer{color:#718078;font-size:12px;line-height:1.9;padding:18px 3px 30px}.back-home{display:inline-flex;align-items:center;padding:10px 14px;background:#fff;color:#1d503d;border:1px solid #dce6de;border-radius:10px;text-decoration:none;font-weight:600}
 @media(max-width:600px){#map{height:420px}.qr{justify-content:center;text-align:center}.qr>div:first-child{flex-basis:100%}}
 @media print{header,.intro,.controls,#map,.section,footer,.qr button{display:none!important}.qr{border:0;justify-content:center}.qr>div:first-child{display:block}}
 .leaflet-popup-content{font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
@@ -35,11 +38,11 @@ footer{color:#718078;font-size:12px;line-height:1.9;padding:18px 3px 30px}
 <header><div class="logo">ش</div><div><h1>شهرک رهایشی حاجی فضل احمد عمر</h1><p class="sub">نقشه عمومی نقاط و محدوده — مزارشریف، ولایت بلخ، افغانستان</p></div></header>
 <main>
 <section class="intro"><div><strong>۴۹</strong> نقطه شماره‌گذاری‌شده</div><p>برای دیدن مختصات، روی نشانگر نقشه یا شماره نقطه در فهرست بزنید.</p></section>
-<div class="controls"><input id="search" type="search" inputmode="numeric" placeholder="جست‌وجوی شماره نقطه؛ مانند ۱۲"><button id="all">نمایش همه نقاط</button><button id="share" class="light">اشتراک‌گذاری پیوند</button></div>
+<div class="controls"><input id="search" type="search" inputmode="numeric" placeholder="جست‌وجوی شماره نقطه؛ مانند ۱۲" aria-label="جست‌وجوی شماره نقطه"><button id="all">نمایش همه نقاط</button><button id="share" class="light">اشتراک‌گذاری پیوند</button><a class="back-home" href="../">بازگشت به وب‌سایت</a></div>
 <div id="map" aria-label="نقشه تعاملی شهرک"></div>
 <section class="section"><h2>فهرست نقاط</h2><div id="list" class="point-list"></div></section>
 <section class="qr"><div><h2>کد QR نقشه عمومی</h2><p>کد QR پیوند عمومی همین نقشه را نشان می‌دهد.</p><button id="print" class="light">چاپ کد QR</button></div><div id="qrcode"></div></section>
-<footer>این صفحه ۴۹ نقطه شماره‌گذاری‌شده و محدودهٔ ثبت‌شده در فایل KML شهرک را نمایش می‌دهد. هیچ ورود، حساب کاربری یا دسترسی به اطلاعات شخصی لازم نیست. برای نمایش نقشه و ساخت QR اتصال اینترنت ضروری است.</footer>
+<footer>این نقشه عمومی برای راهنمایی بازدیدکنندگان تهیه شده و ۴۹ نقطه شماره‌گذاری‌شده و محدودهٔ موجود در فایل KML را نشان می‌دهد. هیچ ورود، حساب کاربری یا دسترسی به اطلاعات شخصی لازم نیست. برای نمایش نقشه و ساخت QR اتصال اینترنت ضروری است.</footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -68,7 +71,7 @@ document.getElementById('search').addEventListener('input',e=>{
  if(filtered.length===1)focus(filtered[0].n);
 });
 document.getElementById('all').onclick=()=>{document.getElementById('search').value='';markers.forEach(m=>m.addTo(map));render(points);map.fitBounds(bounds.pad(.08));};
-document.getElementById('share').onclick=async()=>{if(navigator.share)await navigator.share({title:document.title,text:'نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('پیوند نقشه کاپی شد.');}};
+document.getElementById('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:"نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر",url:location.href});}catch(error){if(error.name!=="AbortError")console.error(error);}}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);alert("پیوند نقشه کاپی شد.");}else{window.prompt("پیوند عمومی نقشه:",location.href);}};
 new QRCode(document.getElementById('qrcode'),{text:location.href,width:190,height:190,colorDark:'#17372c',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
 document.getElementById('print').onclick=()=>window.print();
 </script>
