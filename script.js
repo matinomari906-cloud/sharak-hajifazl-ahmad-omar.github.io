@@ -79,12 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
             title: `${CATEGORY_LABELS[cat]} ${i + 1}`,
           };
         }
-        const src =
-          item.src || item.url || item.path || item.file || item.filename || item.image;
+        const src = item.src || item.url || item.path || item.file || item.filename || item.image;
         if (!src) return null;
         const cat = detectCategory(item, src);
-        const title = item.title || item.caption || item.alt || CATEGORY_LABELS[cat];
-        return { src, category: cat, title };
+        const title = item.title_fa || item.title || item.caption || item.alt || CATEGORY_LABELS[cat];
+        return { src, category: cat, title, categoryLabel: item.category_fa || CATEGORY_LABELS[cat], alt: item.alt_fa || item.alt || title, featured: Boolean(item.featured) };
       })
       .filter(Boolean);
   }
@@ -164,15 +163,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const img = document.createElement("img");
       img.loading = "lazy";
-      img.alt = item.title;
+      img.alt = item.alt || item.title;
       applyImageFallback(img, item.src);
 
       const meta = document.createElement("div");
       meta.className = "gallery-item-meta";
-      meta.innerHTML = `
-        <span>${item.title}</span>
-        <em class="gallery-tag">${CATEGORY_LABELS[item.category] || "تصویر"}</em>
-      `;
+      const titleEl = document.createElement("span");
+      titleEl.textContent = item.title;
+      const tagEl = document.createElement("em");
+      tagEl.className = "gallery-tag";
+      tagEl.textContent = item.categoryLabel || CATEGORY_LABELS[item.category] || "تصویر";
+      meta.append(titleEl, tagEl);
 
       card.append(img, meta);
       card.addEventListener("click", () => openLightbox(items, index));
