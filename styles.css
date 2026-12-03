@@ -596,3 +596,48 @@ a {
 .public-map-panel #township-map-qr{width:180px;height:180px;background:#fff;border:1px solid #e7d9c5;border-radius:16px;padding:10px;display:grid;place-items:center}
 .public-map-panel small{display:block;margin-top:8px}
 @media(max-width:700px){.public-map-panel{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}.public-map-panel>a:last-child{grid-row:2}}
+
+
+/* تکمیل هویت بصری و بهبود دسترسی */
+:root{--primary:#123f32;--primary-dark:#0a2e25;--accent:#d2aa55;--bg:#f7f8f6;--shadow:0 12px 30px rgba(10,46,37,.09)}
+body{font-size:16px}
+:focus-visible{outline:3px solid #d2aa55;outline-offset:3px}
+.site-header{box-shadow:0 4px 22px rgba(10,46,37,.05)}
+.brand-badge{border-radius:13px;box-shadow:0 5px 14px rgba(10,46,37,.18)}
+.hero{min-height:590px}
+.hero-overlay{background:linear-gradient(270deg,rgba(6,32,25,.93) 0%,rgba(6,32,25,.72) 56%,rgba(6,32,25,.36) 100%)}
+.hero-content{max-width:790px}
+.hero-content p{max-width:690px;line-height:2.05}
+.btn{min-height:46px}
+.btn-primary{background:var(--accent);color:#14251e}
+.card,.contact-card,.notice-card,.step-card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.step-card:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(10,46,37,.12)}
+.section-head p,.card p,.step-card p{line-height:2}
+.service-box{min-height:68px;display:flex;align-items:center}
+.gallery-item img{aspect-ratio:4/3;height:auto}
+.public-map-panel{border-radius:24px;background:linear-gradient(135deg,#fff 0%,#f4f7f3 100%)}
+.public-map-panel .pill{background:#edf2ed;color:#1b503d;border-color:#cbd8cd}
+.site-footer{background:#092b22}
+.footer-links a:hover{color:#e7c77e}
+@media(max-width:860px){
+ .nav-links{gap:12px}
+ .hero{min-height:540px}
+ .hero-content{padding-block:48px}
+}
+@media(max-width:700px){
+ .nav-links{align-items:stretch;gap:6px;top:74px;box-shadow:0 12px 20px rgba(0,0,0,.08)}
+ .nav-links a{padding:9px 12px}
+ .hero{min-height:600px}
+ .hero-content h1{font-size:2rem}
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-actions .btn{width:100%}
+ .stats-grid{gap:10px}
+ .stat-item{padding:7px 3px}
+ .stat-item strong{font-size:1.05rem}
+ .section{padding-block:46px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gallery-item img{height:150px}
+ .gallery-item-meta{align-items:flex-start;flex-direction:column}
+ .footer-links{flex-wrap:wrap;gap:12px}
+}
+@media(max-width:390px){.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:210px}}
