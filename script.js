@@ -21,12 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // فهرست پشتیبان در صورت عدم دسترسی به images.json
   const FALLBACK_IMAGES = [
-    { file: "landmark-01.jpg", category: "landmark", title: "نمای شاخص شهرک" },
-    { file: "boulevard-01.jpg", category: "boulevard", title: "بلوار اصلی شهرک" },
-    { file: "roundabout-01.jpg", category: "roundabout", title: "میدان و چهارراهی" },
-    { file: "road-01.jpg", category: "road", title: "شبکه سرک‌های داخلی" },
-    { file: "landscape-01.jpg", category: "landscape", title: "فضای سبز و چشم‌انداز" },
-    { file: "construction-01.jpg", category: "construction", title: "روند ساخت‌وساز" },
+    { file: "images/landmark-gate-street-01.jpg", category: "landmark", title: "دروازه و ورودی شهرک" },
+    { file: "images/landmark-tower-dusk-01.jpg", category: "landmark", title: "نمای برج در غروب" },
+    { file: "images/boulevard-junction-haze-01.jpg", category: "boulevard", title: "بلوار و تقاطع شهرک" },
+    { file: "images/roundabout-blue-fountain-warehouse-01.jpg", category: "roundabout", title: "میدان با فواره آبی" },
+    { file: "images/road-dusk-cars-01.jpg", category: "road", title: "سرک اصلی در غروب" },
+    { file: "images/landscape-plain-mountains-wide-01.jpg", category: "landscape", title: "چشم‌انداز شهرک" },
   ];
 
   // اگر عکس به images/photos/ منتقل شده یا در ریشه باشد، به شکل خودکار هر دو مسیر را امتحان می‌کند
@@ -79,12 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
             title: `${CATEGORY_LABELS[cat]} ${i + 1}`,
           };
         }
-        const src =
-          item.src || item.url || item.path || item.file || item.filename || item.image;
+        const src = item.src || item.url || item.path || item.file || item.filename || item.image || (item.id ? item.id + ".jpg" : null);
         if (!src) return null;
         const cat = detectCategory(item, src);
-        const title = item.title || item.caption || item.alt || CATEGORY_LABELS[cat];
-        return { src, category: cat, title };
+        const title = item.title_fa || item.title || item.caption || item.alt || CATEGORY_LABELS[cat];
+        return { src, category: cat, title, categoryLabel: item.category_fa || CATEGORY_LABELS[cat], alt: item.alt_fa || item.alt || title, featured: Boolean(item.featured) };
       })
       .filter(Boolean);
   }
@@ -95,17 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!res.ok) throw new Error("images.json not found");
       const data = await res.json();
       const normalized = normalizeImages(data);
-      return normalized.length ? normalized : FALLBACK_IMAGES.map((x) => ({
-        src: x.file,
-        category: x.category,
-        title: x.title,
-      }));
+      return normalized.length ? normalized : normalizeImages(FALLBACK_IMAGES);
     } catch {
-      return FALLBACK_IMAGES.map((x) => ({
-        src: x.file,
-        category: x.category,
-        title: x.title,
-      }));
+      return normalizeImages(FALLBACK_IMAGES);
     }
   }
 
@@ -164,15 +155,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const img = document.createElement("img");
       img.loading = "lazy";
-      img.alt = item.title;
+      img.alt = item.alt || item.title;
       applyImageFallback(img, item.src);
 
       const meta = document.createElement("div");
       meta.className = "gallery-item-meta";
-      meta.innerHTML = `
-        <span>${item.title}</span>
-        <em class="gallery-tag">${CATEGORY_LABELS[item.category] || "تصویر"}</em>
-      `;
+      const titleEl = document.createElement("span");
+      titleEl.textContent = item.title;
+      const tagEl = document.createElement("em");
+      tagEl.className = "gallery-tag";
+      tagEl.textContent = item.categoryLabel || CATEGORY_LABELS[item.category] || "تصویر";
+      meta.append(titleEl, tagEl);
 
       card.append(img, meta);
       card.addEventListener("click", () => openLightbox(items, index));
@@ -188,7 +181,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadImages().then((allImages) => {
     if (featuredEl) {
-      renderGallery(featuredEl, allImages.slice(0, 6));
+      const featured = allImages.filter((item) => item.featured);
+      renderGallery(featuredEl, (featured.length ? featured : allImages).slice(0, 6));
     }
 
     if (galleryGrid) {

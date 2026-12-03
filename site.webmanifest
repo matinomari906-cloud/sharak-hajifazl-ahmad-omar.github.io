@@ -2,14 +2,15 @@
   "name": "شهرک رهایشی حاجی فضل احمد عمر",
   "short_name": "شهرک",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0b6268",
-  "theme_color": "#0b6268",
-  "description": "وب‌سایت رسمی شهرک رهایشی حاجی فضل احمد عمر",
+  "background_color": "#f7f8f6",
+  "theme_color": "#123f32",
+  "description": "وب‌سایت رسمی شهرک رهایشی حاجی فضل احمد عمر در مزارشریف، ولایت بلخ.",
   "icons": [
     {
       "src": "images/logo.svg",
-      "sizes": "512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
