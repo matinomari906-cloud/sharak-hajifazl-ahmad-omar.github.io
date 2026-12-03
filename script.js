@@ -21,12 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // فهرست پشتیبان در صورت عدم دسترسی به images.json
   const FALLBACK_IMAGES = [
-    { file: "landmark-01.jpg", category: "landmark", title: "نمای شاخص شهرک" },
-    { file: "boulevard-01.jpg", category: "boulevard", title: "بلوار اصلی شهرک" },
-    { file: "roundabout-01.jpg", category: "roundabout", title: "میدان و چهارراهی" },
-    { file: "road-01.jpg", category: "road", title: "شبکه سرک‌های داخلی" },
-    { file: "landscape-01.jpg", category: "landscape", title: "فضای سبز و چشم‌انداز" },
-    { file: "construction-01.jpg", category: "construction", title: "روند ساخت‌وساز" },
+    { file: "images/landmark-gate-street-01.jpg", category: "landmark", title: "دروازه و ورودی شهرک" },
+    { file: "images/landmark-tower-dusk-01.jpg", category: "landmark", title: "نمای برج در غروب" },
+    { file: "images/boulevard-junction-haze-01.jpg", category: "boulevard", title: "بلوار و تقاطع شهرک" },
+    { file: "images/roundabout-blue-fountain-warehouse-01.jpg", category: "roundabout", title: "میدان با فواره آبی" },
+    { file: "images/road-dusk-cars-01.jpg", category: "road", title: "سرک اصلی در غروب" },
+    { file: "images/landscape-plain-mountains-wide-01.jpg", category: "landscape", title: "چشم‌انداز شهرک" },
   ];
 
   // اگر عکس به images/photos/ منتقل شده یا در ریشه باشد، به شکل خودکار هر دو مسیر را امتحان می‌کند
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: `${CATEGORY_LABELS[cat]} ${i + 1}`,
           };
         }
-        const src = item.src || item.url || item.path || item.file || item.filename || item.image;
+        const src = item.src || item.url || item.path || item.file || item.filename || item.image || (item.id ? item.id + ".jpg" : null);
         if (!src) return null;
         const cat = detectCategory(item, src);
         const title = item.title_fa || item.title || item.caption || item.alt || CATEGORY_LABELS[cat];
@@ -94,17 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!res.ok) throw new Error("images.json not found");
       const data = await res.json();
       const normalized = normalizeImages(data);
-      return normalized.length ? normalized : FALLBACK_IMAGES.map((x) => ({
-        src: x.file,
-        category: x.category,
-        title: x.title,
-      }));
+      return normalized.length ? normalized : normalizeImages(FALLBACK_IMAGES);
     } catch {
-      return FALLBACK_IMAGES.map((x) => ({
-        src: x.file,
-        category: x.category,
-        title: x.title,
-      }));
+      return normalizeImages(FALLBACK_IMAGES);
     }
   }
 
@@ -189,7 +181,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadImages().then((allImages) => {
     if (featuredEl) {
-      renderGallery(featuredEl, allImages.slice(0, 6));
+      const featured = allImages.filter((item) => item.featured);
+      renderGallery(featuredEl, (featured.length ? featured : allImages).slice(0, 6));
     }
 
     if (galleryGrid) {
