@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17372c">
+<title>نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#17251f;background:#f4f6f3}
+*{box-sizing:border-box}body{margin:0}header{background:#17372c;color:#fff;padding:25px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:15px}
+.logo{width:54px;height:54px;border:1px solid #d5b77f;border-radius:15px;display:grid;place-items:center;color:#e6c98e;font-size:28px;font-weight:800}
+h1{font-size:clamp(20px,3vw,29px);margin:0}.sub{color:#d5e0d9;margin:5px 0 0;font-size:13px}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.intro,.qr,.point-list{background:#fff;border:1px solid #e1e8e2;border-radius:15px}
+.intro{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.intro strong{color:#a9792e;font-size:26px}.intro p{margin:0;color:#5e6c64;font-size:13px}
+.controls{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.controls input{flex:1;min-width:180px;padding:12px;border:1px solid #d9e1da;border-radius:10px;font:inherit}
+button{font:inherit;border:0;border-radius:10px;padding:11px 15px;background:#1d503d;color:white;cursor:pointer}.light{background:#e9f0eb;color:#1d503d}
+#map{height:510px;border-radius:15px;overflow:hidden;border:1px solid #dce4dd}
+.section{margin:23px 0}.section h2{font-size:19px}.point-list{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:7px}
+.point{background:#f8faf8;color:#23372d;border:1px solid #e8eee9;text-align:right;display:flex;align-items:center;gap:9px;padding:9px 11px}
+.num{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#e6eee8;color:#1d503d;font-size:12px;font-weight:700}
+.qr{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.qr p{font-size:13px;color:#647269;margin:4px 0}
+#qrcode{min-width:210px;min-height:210px;display:grid;place-items:center;border:1px solid #e5eae5;border-radius:12px;padding:8px}
+footer{color:#718078;font-size:12px;line-height:1.9;padding:18px 3px 30px}
+@media(max-width:600px){#map{height:420px}.qr{justify-content:center;text-align:center}.qr>div:first-child{flex-basis:100%}}
+@media print{header,.intro,.controls,#map,.section,footer,.qr button{display:none!important}.qr{border:0;justify-content:center}.qr>div:first-child{display:block}}
+.leaflet-popup-content{font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+.marker{width:32px;height:32px;border-radius:50%;background:#1d503d;border:2px solid #fff;color:#fff;display:grid;place-items:center;font:700 12px Vazirmatn;box-shadow:0 2px 7px #0005}
+</style>
+</head>
+<body>
+<header><div class="logo">ش</div><div><h1>شهرک رهایشی حاجی فضل احمد عمر</h1><p class="sub">نقشه عمومی نقاط و محدوده — مزارشریف، ولایت بلخ، افغانستان</p></div></header>
+<main>
+<section class="intro"><div><strong>۴۹</strong> نقطه شماره‌گذاری‌شده</div><p>برای دیدن مختصات، روی نشانگر نقشه یا شماره نقطه در فهرست بزنید.</p></section>
+<div class="controls"><input id="search" type="search" inputmode="numeric" placeholder="جست‌وجوی شماره نقطه؛ مانند ۱۲"><button id="all">نمایش همه نقاط</button><button id="share" class="light">اشتراک‌گذاری پیوند</button></div>
+<div id="map" aria-label="نقشه تعاملی شهرک"></div>
+<section class="section"><h2>فهرست نقاط</h2><div id="list" class="point-list"></div></section>
+<section class="qr"><div><h2>کد QR نقشه عمومی</h2><p>کد QR پیوند عمومی همین نقشه را نشان می‌دهد.</p><button id="print" class="light">چاپ کد QR</button></div><div id="qrcode"></div></section>
+<footer>این صفحه ۴۹ نقطه شماره‌گذاری‌شده و محدودهٔ ثبت‌شده در فایل KML شهرک را نمایش می‌دهد. هیچ ورود، حساب کاربری یا دسترسی به اطلاعات شخصی لازم نیست. برای نمایش نقشه و ساخت QR اتصال اینترنت ضروری است.</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const points = [{"n": 1, "lat": 36.767223, "lng": 67.105867}, {"n": 2, "lat": 36.769429, "lng": 67.105433}, {"n": 3, "lat": 36.78391774842365, "lng": 67.09879773039206}, {"n": 4, "lat": 36.78525572365778, "lng": 67.09824619843808}, {"n": 5, "lat": 36.79473072229852, "lng": 67.09747462407113}, {"n": 6, "lat": 36.79128048563769, "lng": 67.07871651205272}, {"n": 7, "lat": 36.80398780313237, "lng": 67.07302700136948}, {"n": 8, "lat": 36.80158322722298, "lng": 67.0597427217645}, {"n": 9, "lat": 36.793774, "lng": 67.064098}, {"n": 10, "lat": 36.790831, "lng": 67.055633}, {"n": 11, "lat": 36.790081, "lng": 67.051738}, {"n": 12, "lat": 36.792074, "lng": 67.051118}, {"n": 13, "lat": 36.791091, "lng": 67.047016}, {"n": 14, "lat": 36.770316, "lng": 67.053728}, {"n": 15, "lat": 36.770436, "lng": 67.053725}, {"n": 16, "lat": 36.76704, "lng": 67.053885}, {"n": 17, "lat": 36.764356, "lng": 67.053804}, {"n": 18, "lat": 36.762574, "lng": 67.05422}, {"n": 19, "lat": 36.761773, "lng": 67.053414}, {"n": 20, "lat": 36.760635, "lng": 67.054698}, {"n": 21, "lat": 36.75238863114002, "lng": 67.06252415258072}, {"n": 22, "lat": 36.74430816256384, "lng": 67.07056850523533}, {"n": 23, "lat": 36.749722, "lng": 67.070472}, {"n": 24, "lat": 36.741766, "lng": 67.070369}, {"n": 25, "lat": 36.741472, "lng": 67.066951}, {"n": 26, "lat": 36.739659, "lng": 67.066908}, {"n": 27, "lat": 36.739963, "lng": 67.070159}, {"n": 28, "lat": 36.740535, "lng": 67.073834}, {"n": 29, "lat": 36.73767534883012, "lng": 67.07321201657128}, {"n": 30, "lat": 36.73770813731625, "lng": 67.07400642119369}, {"n": 31, "lat": 36.736819, "lng": 67.07369}, {"n": 32, "lat": 36.736555, "lng": 67.073934}, {"n": 33, "lat": 36.736211, "lng": 67.074409}, {"n": 34, "lat": 36.736069, "lng": 67.074502}, {"n": 35, "lat": 36.73592, "lng": 67.073757}, {"n": 36, "lat": 36.735183, "lng": 67.072813}, {"n": 37, "lat": 36.735517, "lng": 67.076863}, {"n": 38, "lat": 36.73754147711178, "lng": 67.07726000292294}, {"n": 39, "lat": 36.737396, "lng": 67.076913}, {"n": 40, "lat": 36.740033, "lng": 67.074225}, {"n": 41, "lat": 36.74431048235335, "lng": 67.07063132832204}, {"n": 42, "lat": 36.74545041774626, "lng": 67.07249220759995}, {"n": 43, "lat": 36.74554266241596, "lng": 67.07518883167894}, {"n": 44, "lat": 36.75387175154059, "lng": 67.07357062443026}, {"n": 45, "lat": 36.75550626597544, "lng": 67.07966115102825}, {"n": 46, "lat": 36.761236, "lng": 67.07717}, {"n": 47, "lat": 36.76492174353692, "lng": 67.0907432489856}, {"n": 48, "lat": 36.76548187102667, "lng": 67.09069261215646}, {"n": 49, "lat": 36.76640827676231, "lng": 67.0983338133689}];
+const boundary = [[36.767248306061, 67.1059628133242], [36.76945092276428, 67.10542993397101], [36.78398286862683, 67.09876106460558], [36.78512615470419, 67.09830592757514], [36.78595885520305, 67.09817517158439], [36.79474145835459, 67.0974798201273], [36.79130903424674, 67.07871490285225], [36.79781976035988, 67.0756923078232], [36.80404079534825, 67.07305195101877], [36.80389003042311, 67.07209882495768], [36.80158615463119, 67.05972702601026], [36.80132482082371, 67.05983895831014], [36.79913137117388, 67.06105368171723], [36.795636173836, 67.06303793621312], [36.79478658588807, 67.05986635698032], [36.79368942041532, 67.05643116883061], [36.79296486910133, 67.0539923652601], [36.79216061737502, 67.05112505227862], [36.79102941668783, 67.04697928049825], [36.7804675752734, 67.05039179512943], [36.77452602119355, 67.05220025714497], [36.77282538432956, 67.05262783643177], [36.771870855019, 67.05307832011388], [36.77139403937261, 67.05318859618028], [36.77106459627648, 67.05332690173026], [36.77062294234961, 67.05347481991923], [36.7701913689503, 67.05352222467589], [36.76982742238909, 67.05358664877019], [36.76951259861093, 67.05358634888812], [36.7680630254378, 67.05355583890585], [36.76734910786511, 67.05361370683971], [36.76634020698436, 67.05382683112202], [36.76534036966796, 67.05382580963096], [36.76459088544713, 67.05380611026342], [36.76454553393956, 67.05374975048036], [36.76448483328328, 67.0537188379656], [36.76443352670457, 67.05371697125177], [36.76439047619752, 67.05373669667337], [36.7637928358966, 67.05389813046455], [36.76353504616145, 67.05396538963443], [36.76345143270975, 67.0540557841189], [36.76257350657706, 67.05417152366688], [36.76221225662405, 67.05425290556536], [36.76208048978048, 67.05427571793095], [36.76198395437604, 67.0542168516931], [36.76181480874082, 67.05411232569521], [36.76163383304209, 67.05401690467907], [36.76141386286353, 67.05403753080493], [36.76115669650504, 67.05414014639793], [36.76095035682238, 67.05430606111966], [36.760635, 67.054698], [36.75878706372851, 67.05621763356288], [36.7576904083736, 67.05744454314375], [36.75646246706818, 67.05855507643058], [36.75460839395066, 67.06029517777728], [36.75347812657347, 67.06146192305759], [36.75313080662504, 67.061586506488], [36.7528016798975, 67.06195260874591], [36.75233200905674, 67.06251897859109], [36.75025940226724, 67.06446192267589], [36.74828370810771, 67.06643306855757], [36.74620784943332, 67.0683043857908], [36.74612072964823, 67.0683839306734], [36.74619004512006, 67.06858452583792], [36.74582782267377, 67.06895201128542], [36.74527357193953, 67.06961084184368], [36.7448017284126, 67.07013085595979], [36.74451386880478, 67.07044963422761], [36.74444683156889, 67.0705223981849], [36.74439733956833, 67.07045487427325], [36.74430748598807, 67.07056336308362], [36.74376656023308, 67.07045075152553], [36.74353363712413, 67.07031985755476], [36.74287615576895, 67.07030689384791], [36.741766, 67.070369], [36.741472, 67.066951], [36.739659, 67.066908], [36.739963, 67.070159], [36.74057989742843, 67.0740159269851], [36.73912136511095, 67.07377822724042], [36.73768275890011, 67.0731927526836], [36.73765175493915, 67.07351330595168], [36.73770725690596, 67.07404894025053], [36.736819, 67.07369], [36.736555, 67.073934], [36.736211, 67.074409], [36.736069, 67.074502], [36.73592, 67.073757], [36.735183, 67.072813], [36.735517, 67.076863], [36.736946, 67.076739], [36.737396, 67.076913], [36.73961961916536, 67.07467452999391], [36.74056932723958, 67.07387615982002], [36.74082442813746, 67.07380898760118], [36.74108673699742, 67.07355455072275], [36.74214478907103, 67.07255528836484], [36.7443576630149, 67.07043990054008], [36.74599496967891, 67.07232873494527], [36.74019286743776, 67.0740140191481], [36.74390876633477, 67.07302299752331], [36.74389344754223, 67.07293102895423], [36.74395931536097, 67.07292325541619], [36.7448487762254, 67.0726552410852], [36.74492933518411, 67.07301881444417], [36.74523992025102, 67.07418559224266], [36.74551387162061, 67.07504098863852], [36.75387130969894, 67.07358853403291], [36.75551836147545, 67.0796635347316], [36.75679677480772, 67.07906719582158], [36.75839597738457, 67.07839729572805], [36.76118123785234, 67.0772557175843], [36.76491455356059, 67.09082220680939], [36.7653289839624, 67.09073891026263], [36.76547366310951, 67.09070007742119], [36.76567255371944, 67.09141342331536], [36.76601640662597, 67.09448059535745], [36.76638026662371, 67.09843764877402], [36.76681925469714, 67.10249902680911], [36.76720487818033, 67.1058771111113]];
+const fa = n => String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+const map = L.map('map').setView([36.7696,67.0765],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.polyline(boundary,{color:'#c18a39',weight:4,opacity:.9,dashArray:'7 6'}).addTo(map).bindPopup('مسیر محدوده مطابق فایل KML');
+const markerMap = new Map();
+const markers = points.map(p=>{
+ const icon=L.divIcon({className:'',html:`<span class="marker">${fa(p.n)}</span>`,iconSize:[32,32],iconAnchor:[16,16]});
+ const m=L.marker([p.lat,p.lng],{icon}).addTo(map).bindPopup(`<b>نقطه شماره ${fa(p.n)}</b><br><span dir="ltr">${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</span>`);
+ markerMap.set(p.n,m); return m;
+});
+const bounds=L.featureGroup(markers).getBounds(); map.fitBounds(bounds.pad(.08));
+function focus(n){const p=points.find(x=>x.n===n);if(!p)return;map.setView([p.lat,p.lng],17);markerMap.get(n).openPopup();}
+function render(items){const list=document.getElementById('list');list.innerHTML='';items.forEach(p=>{const b=document.createElement('button');b.className='point';b.innerHTML=`<span class="num">${fa(p.n)}</span><span>نقطه شماره ${fa(p.n)}</span>`;b.onclick=()=>focus(p.n);list.appendChild(b);});}
+render(points);
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();
+ const filtered=q?points.filter(p=>String(p.n).includes(q)):points;
+ render(filtered);
+ markers.forEach((m,i)=>{if(!q||String(points[i].n).includes(q))m.addTo(map);else map.removeLayer(m);});
+ if(filtered.length===1)focus(filtered[0].n);
+});
+document.getElementById('all').onclick=()=>{document.getElementById('search').value='';markers.forEach(m=>m.addTo(map));render(points);map.fitBounds(bounds.pad(.08));};
+document.getElementById('share').onclick=async()=>{if(navigator.share)await navigator.share({title:document.title,text:'نقشه عمومی شهرک رهایشی حاجی فضل احمد عمر',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('پیوند نقشه کاپی شد.');}};
+new QRCode(document.getElementById('qrcode'),{text:location.href,width:190,height:190,colorDark:'#17372c',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+document.getElementById('print').onclick=()=>window.print();
+</script>
+</body>
+</html>
