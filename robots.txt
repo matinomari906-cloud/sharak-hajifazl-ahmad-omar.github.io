@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/sitemap.xml
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /404.html
+
+Sitemap: https://www.alhajfazalahmadomartown.com/sitemap.xml
