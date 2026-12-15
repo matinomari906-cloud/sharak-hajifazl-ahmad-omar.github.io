@@ -67,22 +67,15 @@ a {
   gap: 12px;
 }
 
-.brand-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.2rem;
-  display: grid;
-  place-items: center;
+.brand-logo {
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 .brand strong {
   display: block;
   font-size: 1rem;
+  text-wrap: balance;
   color: var(--primary-dark);
 }
 
@@ -160,7 +153,7 @@ a {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 520px;
+  min-height: 590px;
   display: flex;
   align-items: center;
   color: #fff;
@@ -170,8 +163,9 @@ a {
 
 .hero-bg {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  left: 0;
+  top: 0;
+  width: 66%;
   height: 100%;
   object-fit: cover;
 }
@@ -179,14 +173,14 @@ a {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to left, rgba(10, 54, 41, 0.9), rgba(10, 54, 41, 0.6));
+  background: linear-gradient(to right, transparent 24%, rgba(10, 46, 37, .2) 34%, rgba(10, 46, 37, .8) 44%, var(--primary-dark) 66%);
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
   padding-block: 64px;
-  max-width: 720px;
+  padding-left: min(43%, 510px);
 }
 
 .pill {
@@ -203,6 +197,7 @@ a {
 .hero-content h1 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   line-height: 1.35;
+  text-wrap: balance;
   margin-bottom: 14px;
 }
 
@@ -562,6 +557,23 @@ a {
   left: 18px;
 }
 
+@media (max-width: 1000px) {
+  .hero-bg,
+  .hero-overlay {
+    height: clamp(260px, 57vw, 420px);
+  }
+  .hero-bg {
+    width: 100%;
+    object-position: center 45%;
+  }
+  .hero-overlay {
+    background: linear-gradient(transparent 42%, rgba(10, 46, 37, .9) 74%, var(--primary-dark));
+  }
+  .hero-content {
+    padding: clamp(185px, 42vw, 310px) 0 38px;
+  }
+}
+
 @media (max-width: 860px) {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -603,10 +615,6 @@ a {
 body{font-size:16px}
 :focus-visible{outline:3px solid #d2aa55;outline-offset:3px}
 .site-header{box-shadow:0 4px 22px rgba(10,46,37,.05)}
-.brand-badge{border-radius:13px;box-shadow:0 5px 14px rgba(10,46,37,.18)}
-.hero{min-height:590px}
-.hero-overlay{background:linear-gradient(270deg,rgba(6,32,25,.93) 0%,rgba(6,32,25,.72) 56%,rgba(6,32,25,.36) 100%)}
-.hero-content{max-width:790px}
 .hero-content p{max-width:690px;line-height:2.05}
 .btn{min-height:46px}
 .btn-primary{background:var(--accent);color:#14251e}
@@ -621,13 +629,11 @@ body{font-size:16px}
 .footer-links a:hover{color:#e7c77e}
 @media(max-width:860px){
  .nav-links{gap:12px}
- .hero{min-height:540px}
- .hero-content{padding-block:48px}
 }
 @media(max-width:700px){
+ .brand strong{font-size:clamp(.82rem,3.6vw,1rem);line-height:1.5}
  .nav-links{align-items:stretch;gap:6px;top:74px;box-shadow:0 12px 20px rgba(0,0,0,.08)}
  .nav-links a{padding:9px 12px}
- .hero{min-height:600px}
  .hero-content h1{font-size:2rem}
  .hero-actions{display:grid;grid-template-columns:1fr}
  .hero-actions .btn{width:100%}
