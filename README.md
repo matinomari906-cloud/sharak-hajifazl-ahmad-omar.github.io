@@ -1,201 +1,42 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-    });
-  }
+<p align="center">
+  <a href="https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/">
+    <img src="images/township-logo.webp" width="112" height="112" alt="نشان شهرک رهایشی حاجی فضل احمد عمر">
+  </a>
+</p>
 
-  const CATEGORY_LABELS = {
-    boulevard: "بلوارها",
-    landmark: "نشانه‌های شهری",
-    roundabout: "میدان‌ها",
-    road: "سرک‌ها",
-    landscape: "فضای سبز",
-    construction: "ساخت‌وساز",
-    other: "سایر تصاویر",
-  };
+<h1 align="center" dir="rtl">شهرک رهایشی حاجی فضل احمد عمر</h1>
 
-  // فایل‌های واقعی موجود در مخزن به عنوان پشتیبان
-  const FALLBACK_IMAGES = [
-    { id: "landmark-gate-street-01", category: "landmark", title_fa: "دروازه و نمای ورودی شهرک", featured: true },
-    { id: "landmark-tower-dusk-01", category: "landmark", title_fa: "برج و نمای عصرگاهی", featured: true },
-    { id: "boulevard-junction-haze-01", category: "boulevard", title_fa: "بلوار و تقاطع شهرک", featured: true },
-    { id: "roundabout-blue-fountain-warehouse-01", category: "roundabout", title_fa: "میدان فواره آبی", featured: true },
-    { id: "road-dusk-cars-01", category: "road", title_fa: "سرک اصلی در غروب", featured: true },
-    { id: "landscape-plain-mountains-wide-01", category: "landscape", title_fa: "چشم‌انداز کلی و کوه‌ها", featured: true },
-    { id: "construction-concrete-frame-field-01", category: "construction", title_fa: "پروژه‌های در حال ساخت", featured: false },
-  ];
+<p align="center" dir="rtl">دشت شور، مزارشریف، ولایت بلخ، افغانستان</p>
 
-  function applyImageFallback(imgEl, rawSrc) {
-    const cleanName = rawSrc.split("/").pop();
-    const candidates = [rawSrc, cleanName, `images/photos/${cleanName}`, `images/${cleanName}`];
-    let idx = 0;
-    imgEl.src = candidates[idx];
-    imgEl.addEventListener("error", () => {
-      idx += 1;
-      if (idx < candidates.length) imgEl.src = candidates[idx];
-    });
-  }
+<p align="center" dir="rtl">
+  <a href="https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/"><strong>وب‌سایت رسمی</strong></a> ·
+  <a href="https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/gallery.html">گالری تصاویر</a> ·
+  <a href="https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/map/">نقشهٔ عمومی</a> ·
+  <a href="https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/#contact">تماس با دفتر</a>
+</p>
 
-  document.querySelectorAll(".smart-img").forEach((img) => {
-    const name = img.dataset.filename || img.getAttribute("src");
-    if (name) applyImageFallback(img, name);
-  });
+<div dir="rtl">
 
-  function detectCategory(item, src) {
-    const lowerSrc = src.toLowerCase();
-    if (lowerSrc.startsWith("boulevard-")) return "boulevard";
-    const raw = (item.category || "").toLowerCase().trim();
-    if (CATEGORY_LABELS[raw]) return raw;
-    for (const key of Object.keys(CATEGORY_LABELS)) {
-      if (lowerSrc.includes(key)) return key;
-    }
-    return "other";
-  }
+## راهنمای بازدید از شهرک
 
-  function normalizeImages(data) {
-    const list = Array.isArray(data) ? data : data?.images || data?.photos || data?.items || [];
-    return list
-      .map((item, i) => {
-        if (typeof item === "string") {
-          const cat = detectCategory({}, item);
-          return { src: item, category: cat, title: `${CATEGORY_LABELS[cat]} ${i + 1}`, alt: "", featured: false };
-        }
-        // اولویت با <id>.jpg در ریشه طبق README مخزن
-        const src = item.id ? `${item.id}.jpg` : (item.file || item.src || item.url || item.path || item.image);
-        if (!src) return null;
-        const cat = detectCategory(item, src);
-        return {
-          src,
-          category: cat,
-          categoryLabel: item.category_fa || CATEGORY_LABELS[cat] || "تصویر",
-          title: item.title_fa || item.title || item.caption || CATEGORY_LABELS[cat],
-          alt: item.alt_fa || item.title_fa || item.alt || CATEGORY_LABELS[cat],
-          width: item.width || null,
-          height: item.height || null,
-          featured: Boolean(item.featured),
-        };
-      })
-      .filter(Boolean);
-  }
+در [پلان تفصیلی](https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/#masterplan) با ساحات رهایشی و تجارتی، مسیر سرک‌ها و بلوارهای شهرک آشنا شوید. در [گالری تصاویر](https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/gallery.html) می‌توانید عکس‌های ورودی شهرک، میدان‌ها و پیشرفت کار را به تفکیک موضوع ببینید.
 
-  async function loadImages() {
-    if (Array.isArray(window.GALLERY) && window.GALLERY.length) {
-      return normalizeImages(window.GALLERY);
-    }
-    try {
-      const res = await fetch("images.json", { cache: "no-cache" });
-      if (!res.ok) throw new Error("images.json not found");
-      const data = await res.json();
-      const normalized = normalizeImages(data);
-      return normalized.length ? normalized : normalizeImages(FALLBACK_IMAGES);
-    } catch {
-      return normalizeImages(FALLBACK_IMAGES);
-    }
-  }
+برای یافتن یک نقطه در [نقشهٔ عمومی](https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/map/)، شمارهٔ آن را جست‌وجو کنید یا روی یکی از ۴۹ نشانگر بزنید تا مختصات آن را ببینید. دیدن نقشه به حساب کاربری نیاز ندارد.
 
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const lightboxClose = document.getElementById("lightbox-close");
-  const lightboxPrev = document.getElementById("lightbox-prev");
-  const lightboxNext = document.getElementById("lightbox-next");
-  let currentList = [];
-  let currentIndex = 0;
+## مراجعه به دفتر
 
-  function openLightbox(list, index) {
-    if (!lightbox || !list.length) return;
-    currentList = list;
-    currentIndex = index;
-    updateLightbox();
-    lightbox.hidden = false;
-  }
+[مراحل دریافت تکت](https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/#steps) را پیش از مراجعه بخوانید. برای تأیید قیمت، موجودیت نمره، نوع کاربری و اسناد حقوقی، با [دفتر رسمی شهرک در قسمت چهارم](https://matinomari906-cloud.github.io/sharak-hajifazl-ahmad-omar.github.io/#contact) تماس بگیرید.
 
-  function updateLightbox() {
-    const item = currentList[currentIndex];
-    if (!item) return;
-    applyImageFallback(lightboxImg, item.src);
-    lightboxImg.alt = item.alt || item.title;
-    lightboxCaption.textContent = `${item.title} (${currentIndex + 1} از ${currentList.length})`;
-  }
+<details>
+<summary><strong>راهنمای ویرایش وب‌سایت</strong></summary>
 
-  if (lightbox) {
-    lightboxClose?.addEventListener("click", () => (lightbox.hidden = true));
-    lightboxPrev?.addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
-      updateLightbox();
-    });
-    lightboxNext?.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % currentList.length;
-      updateLightbox();
-    });
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.hidden = true;
-    });
-    document.addEventListener("keydown", (e) => {
-      if (lightbox.hidden) return;
-      if (e.key === "Escape") lightbox.hidden = true;
-      if (e.key === "ArrowLeft") lightboxNext?.click();
-      if (e.key === "ArrowRight") lightboxPrev?.click();
-    });
-  }
+- [صفحهٔ اصلی](index.html) شامل معرفی شهرک، خدمات و معلومات تماس است.
+- برای تغییر عنوان و دسته‌بندی عکس‌های [گالری](gallery.html)، [فهرست تصاویر](images.json) را ویرایش کنید.
+- [نقشهٔ عمومی](map/index.html) شامل مختصات نقاط و ابزار جست‌وجو است.
+- [شیوه‌نامه](styles.css) ظاهر صفحهٔ اصلی و گالری را تعیین می‌کند. [اسکریپت سایت](script.js) منوی موبایل و نمایش عکس‌ها را مدیریت می‌کند.
 
-  function renderGallery(container, items) {
-    container.innerHTML = "";
-    items.forEach((item, index) => {
-      const card = document.createElement("article");
-      card.className = "gallery-item";
+برای پیش‌نمایش در رایانه، در پوشهٔ اصلی پروژه دستور <code dir="ltr">python -m http.server 8000 --bind 127.0.0.1</code> را با پایتون ۳ اجرا کنید و نشانی <code dir="ltr">http://127.0.0.1:8000/</code> را در مرورگر باز کنید.
 
-      const img = document.createElement("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.alt = item.alt || item.title;
-      if (item.width) img.width = item.width;
-      if (item.height) img.height = item.height;
-      applyImageFallback(img, item.src);
+</details>
 
-      const meta = document.createElement("div");
-      meta.className = "gallery-item-meta";
-      meta.innerHTML = `
-        <span>${item.title}</span>
-        <em class="gallery-tag">${item.categoryLabel || CATEGORY_LABELS[item.category] || "تصویر"}</em>
-      `;
-
-      card.append(img, meta);
-      card.addEventListener("click", () => openLightbox(items, index));
-      container.appendChild(card);
-    });
-  }
-
-  const featuredEl = document.getElementById("featured-gallery");
-  const galleryGrid = document.getElementById("gallery-grid");
-  const galleryCount = document.getElementById("gallery-count");
-  const filterBtns = document.querySelectorAll(".filter-btn");
-
-  loadImages().then((allImages) => {
-    if (featuredEl) {
-      const featured = allImages.filter((x) => x.featured);
-      renderGallery(featuredEl, (featured.length ? featured : allImages).slice(0, 6));
-    }
-
-    if (galleryGrid) {
-      const applyFilter = (category) => {
-        const filtered = category === "all" ? allImages : allImages.filter((x) => x.category === category);
-        renderGallery(galleryGrid, filtered);
-        if (galleryCount) galleryCount.textContent = `نمایش ${filtered.length} تصویر`;
-      };
-
-      applyFilter("all");
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          applyFilter(btn.dataset.filter || "all");
-        });
-      });
-    }
-  });
-});
+</div>
